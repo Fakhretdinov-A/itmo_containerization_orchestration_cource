@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tasks-config
+  namespace: lab4
+  labels:
+    app.kubernetes.io/part-of: tasks
+data:
+  POSTGRES_DB: tasks
+  POSTGRES_HOST: tasks-db
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: tasks-secret
+  namespace: lab4
+  labels:
+    app.kubernetes.io/part-of: tasks
+type: Opaque
+stringData:
+  POSTGRES_USER: tasks
+  POSTGRES_PASSWORD: tasks-kubernetes-demo

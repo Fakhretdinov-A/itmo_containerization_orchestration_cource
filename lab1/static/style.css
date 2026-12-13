@@ -1,0 +1,106 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #17231e;
+  background: #edf2eb;
+}
+
+body {
+  margin: 0;
+  padding: clamp(1rem, 5vw, 4rem) 1rem;
+}
+
+main {
+  max-width: 39rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 5vw, 2.5rem);
+  border: 1px solid #d5e0d5;
+  border-radius: 1rem;
+  background: #fff;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.15;
+}
+
+label {
+  display: block;
+  margin-bottom: .5rem;
+  font-weight: 650;
+}
+
+.add-row {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+
+input, button {
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  border: 1px solid #819689;
+  border-radius: .5rem;
+  padding: .5rem .75rem;
+  font: inherit;
+}
+
+input {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+button {
+  background: #20583f;
+  border-color: #20583f;
+  color: white;
+  cursor: pointer;
+}
+
+input:focus-visible, button:focus-visible {
+  outline: 3px solid #227553;
+  outline-offset: 3px;
+}
+
+.tasks {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tasks li {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .5rem 0;
+  border-top: 1px solid #e1e9e2;
+}
+
+.title {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.toggle, .delete {
+  background: #fff;
+  color: #20583f;
+}
+
+.toggle {
+  width: 2.75rem;
+  padding: 0;
+}
+
+.done .toggle {
+  background: #dcece2;
+}
+
+.done .title {
+  color: #54645a;
+  text-decoration: line-through;
+}
+
+.empty {
+  margin: 1.5rem 0 0;
+  color: #54645a;
+}

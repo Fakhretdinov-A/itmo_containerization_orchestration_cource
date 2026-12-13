@@ -1,0 +1,57 @@
+name: lab2-dc
+
+services:
+  app:
+    image: lab2
+    env_file: .env
+    networks:
+      - tasks-net
+    container_name: lab2-app
+    build:
+      context: ../lab1
+      dockerfile: ../lab2/Dockerfile
+    pull_policy: build
+    command: ["python", "-u", "app.py", "serve"]
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:${APP_PORT}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/ready', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  init:
+    image: lab2
+    env_file: .env
+    networks:
+      - tasks-net
+    container_name: lab2-init
+    pull_policy: never
+    command: ["python", "-u", "app.py", "init"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    container_name: lab2-db
+    env_file: .env
+    volumes:
+      - tasks-db:/var/lib/postgresql/data
+    networks:
+      - tasks-net
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  tasks-db:
+
+networks:
+  tasks-net:
+    driver: bridge

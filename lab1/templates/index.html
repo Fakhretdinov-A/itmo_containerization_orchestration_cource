@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Список задач</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>Список задач</h1>
+    <form class="add-form" action="{{ url_for('add_task') }}" method="post">
+      <label for="title">Новая задача</label>
+      <div class="add-row">
+        <input id="title" name="title" maxlength="120" required>
+        <button type="submit">Добавить</button>
+      </div>
+    </form>
+
+    {% if tasks %}
+      <ul class="tasks" aria-label="Задачи">
+        {% for task in tasks %}
+          <li{% if task.done %} class="done"{% endif %}>
+            <form action="{{ url_for('toggle_task', task_id=task.id) }}" method="post">
+              <button type="submit" class="toggle"
+                aria-label="{% if task.done %}Вернуть в работу{% else %}Выполнить{% endif %}: {{ task.title }}">
+                {% if task.done %}✓{% endif %}
+              </button>
+            </form>
+            <span class="title">{{ task.title }}</span>
+            <form action="{{ url_for('delete_task', task_id=task.id) }}" method="post">
+              <button type="submit" class="delete" aria-label="Удалить: {{ task.title }}">Удалить</button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty">Список пока пуст.</p>
+    {% endif %}
+  </main>
+</body>
+</html>
