@@ -30,9 +30,9 @@ spec:
           args: ["python", "-u", "app.py", "init"]
           envFrom:
             - configMapRef:
-                name: tasks-config
+                name: tasks-app-config
             - secretRef:
-                name: tasks-secret
+                name: tasks-app-secret
           resources:
             requests:
               cpu: 50m
@@ -47,9 +47,9 @@ spec:
           args: ["python", "-u", "app.py", "serve"]
           envFrom:
             - configMapRef:
-                name: tasks-config
+                name: tasks-app-config
             - secretRef:
-                name: tasks-secret
+                name: tasks-app-secret
           ports:
             - name: http
               containerPort: 8000

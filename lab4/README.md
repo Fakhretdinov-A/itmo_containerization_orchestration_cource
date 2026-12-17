@@ -7,7 +7,8 @@
 | `Deployment/tasks-app` | Запускает собственный образ `itmo-tasks:lab4`. Init-контейнер `init-db` ждет PostgreSQL и создает таблицу задач перед запуском веб-сервера |
 | `Deployment/tasks-db` | Запускает PostgreSQL и монтирует PVC `tasks-db-data` в `/var/lib/postgresql/data` |
 | `Service/tasks-db` | Дает приложению постоянный адрес базы `tasks-db:5432` внутри namespace |
-| `ConfigMap/tasks-config` и `Secret/tasks-secret` | Передают имя базы и адрес сервера, а также учебные учетные данные |
+| `ConfigMap/tasks-db-config` и `Secret/tasks-db-secret` | Задают имя базы и учетные данные PostgreSQL |
+| `ConfigMap/tasks-app-config` и `Secret/tasks-app-secret` | Передают адрес базы и учетные данные приложению и init-контейнеру |
 
 `/live` проверяет, что HTTP-процесс работает. `/ready` дополнительно читает таблицу задач. При недоступности базы под теряет готовность, а веб-процесс может продолжать работу.
 
@@ -57,4 +58,4 @@ kubectl --context kind-lab3 -n lab4 wait --for=condition=Ready pod \
 ## Скриншоты
 
 1. `screenshots/img1.jpg` — вывод `kubectl get deployments,pods,services,pvc,configmaps,secrets` и лог `init-db`. Оба деплоймент готовы, сервис доступен внутри кластера.
-2. `screenshots/tasks.png` — список задач
+2. `screenshots/img2.png` — список задач

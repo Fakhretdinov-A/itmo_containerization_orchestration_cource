@@ -6,7 +6,7 @@
 
 - [00-namespace.yaml](k8s/00-namespace.yaml) создает namespace `lab3`.
 - [postgres.yaml](k8s/postgres.yaml) создает Deployment PostgreSQL и Service. Имя базы задано в ConfigMap , а юзер и пароль вынесены в Secret. PostgreSQL хранит данные в томе `emptyDir`.
-- [nextcloud.yaml](k8s/nextcloud.yaml) создает ConfigMap, Secret и Deployment Nextcloud. Все настройки Nextcloud вынесены в ConfigMap. Данные администратора передаются через Secret `nextcloud-secret`. В манифестах используются учетные данные локального стенда.
+- [nextcloud.yaml](k8s/nextcloud.yaml) создаёт ConfigMap, Secret, Deployment и Service Nextcloud. Настройки приложения, имя и адрес базы передаются через `nextcloud-config`. Данные администратора и учётные данные для подключения к базе передаются через `nextcloud-secret`. Имя базы, пользователь и пароль должны совпадать с настройками PostgreSQL.
 
 У Nextcloud настроены две проверки: `readinessProbe` проверяет готовность принимать запросы, а `livenessProbe` проверяет, отвечает ли приложение. 
 
@@ -34,16 +34,19 @@ kubectl --context kind-lab3 -n lab3 rollout status deployment/nextcloud --timeou
 kubectl --context kind-lab3 -n lab3 get deployments,pods,services,configmaps,secrets
 ```
 
-Для доступа к веб интерфейсу nextcloud по адресу http://127.0.0.1:18123:
+Веб-интерфейс Nextcloud доступен на `http://127.0.0.1:18123` через проброс порта Service.
 
 ```bash
-kubectl --context kind-lab3 -n lab3 port-forward deployment/nextcloud 18123:80
+kubectl --context kind-lab3 -n lab3 port-forward service/nextcloud 18123:80
 ```
 
 ## Скриншоты
 
 1. `screenshots/img1.jpg` — вывод `kubectl get nodes` и `kubectl -n lab3 get deployments,pods,services,configmaps,secrets`. 
 2. `screenshots/img2.jpg` — запущенный Nextcloud
+3. Проверка масштабирования БД.
+
+   ![Проверка PostgreSQL при масштабировании с 1 до 0 и обратно](screenshots/img3.jpg)
 
 ## Ответы на вопросы
 

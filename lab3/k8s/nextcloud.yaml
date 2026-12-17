@@ -8,6 +8,7 @@ data:
   ALLOW_EMPTY_PASSWORD: "no"
   NEXTCLOUD_TRUSTED_DOMAINS: "127.0.0.1 localhost"
   POSTGRES_HOST: postgres
+  POSTGRES_DB: nextcloud
 ---
 apiVersion: v1
 kind: Secret
@@ -18,6 +19,21 @@ type: Opaque
 stringData:
   NEXTCLOUD_ADMIN_USER: labadmin
   NEXTCLOUD_ADMIN_PASSWORD: nextcloud-admin-local-demo
+  POSTGRES_USER: nextcloud
+  POSTGRES_PASSWORD: nextcloud-db-local-demo
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nextcloud
+  namespace: lab3
+spec:
+  selector:
+    app: nextcloud
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -40,12 +56,8 @@ spec:
           envFrom:
             - configMapRef:
                 name: nextcloud-config
-            - configMapRef:
-                name: postgres-config
             - secretRef:
                 name: nextcloud-secret
-            - secretRef:
-                name: postgres-secret
           ports:
             - name: http
               containerPort: 80

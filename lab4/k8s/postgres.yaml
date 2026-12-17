@@ -55,9 +55,9 @@ spec:
           image: postgres:16-alpine
           envFrom:
             - configMapRef:
-                name: tasks-config
+                name: tasks-db-config
             - secretRef:
-                name: tasks-secret
+                name: tasks-db-secret
           ports:
             - name: postgres
               containerPort: 5432
